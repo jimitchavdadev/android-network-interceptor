@@ -1,0 +1,40 @@
+# dependencies (bun install / npm install)
+node_modules
+**/node_modules
+
+# python virtualenvs & caches
+.venv
+__pycache__
+*.pyc
+
+# captured traffic & local curl dumps
+captured_requests.jsonl
+*_screenview_curl.txt
+
+# local APK binaries & Android build outputs
+*.apk
+*.aab
+*-apks/
+sample-app/android/.gradle
+sample-app/android/build
+sample-app/android/app/build
+sample-app/android/local.properties
+
+# Firebase / secrets / env
+**/google-services.json
+.env
+.env.*
+
+# output & caches
+out
+dist
+*.tgz
+coverage
+*.lcov
+logs
+*.log
+.eslintcache
+.cache
+*.tsbuildinfo
+.idea
+.DS_Store

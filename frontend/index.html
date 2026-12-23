@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cURL Parameter Inspector & Local Runner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>cURL Parameter Inspector</h1>
+          <span class="subtitle">Select parameters to randomize, set n, and trigger local runs</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-load-sample" type="button" class="btn btn-primary">Load Local Sample</button>
+          <label class="btn btn-secondary file-btn">
+            Upload .txt
+            <input id="file-input" type="file" accept=".txt,.sh,.curl,text/plain" hidden />
+          </label>
+          <button id="btn-clear-input" type="button" class="btn btn-ghost">Clear</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="pane pane-left">
+          <div class="pane-header">
+            <h2>Reference cURL Query</h2>
+            <div id="request-meta" class="request-meta">
+              <span id="meta-method" class="badge badge-method">—</span>
+              <span id="meta-url" class="meta-url">Paste a cURL command targeting localhost</span>
+            </div>
+          </div>
+          <textarea
+            id="curl-input"
+            class="curl-textarea"
+            spellcheck="false"
+            placeholder="curl -X POST 'http://localhost:3000/api/echo' -H 'content-type: application/json' --data-raw '{&quot;event_id&quot;:&quot;...&quot;}'"
+          ></textarea>
+          <div id="parse-error" class="error-banner" hidden></div>
+        </section>
+
+        <section class="pane pane-right">
+          <div class="controls-bar">
+            <div class="search-wrap">
+              <input
+                id="search-input"
+                type="search"
+                class="search-input"
+                placeholder="Search params by key, path, or value..."
+                autocomplete="off"
+              />
+              <span id="visible-count" class="visible-count">0 params</span>
+            </div>
+
+            <div class="filter-row">
+              <div class="filter-pills" role="group" aria-label="Filter by parameter source">
+                <button type="button" class="pill active" data-filter="all">All</button>
+                <button type="button" class="pill" data-filter="body">Body</button>
+                <button type="button" class="pill" data-filter="header">Headers</button>
+                <button type="button" class="pill" data-filter="query">Query</button>
+                <button type="button" class="pill" data-filter="selected">
+                  Randomize (<span id="selected-pill-count">0</span>)
+                </button>
+              </div>
+
+              <div class="selection-actions">
+                <button id="btn-select-visible" type="button" class="btn btn-xs">Select Visible</button>
+                <button id="btn-deselect-visible" type="button" class="btn btn-xs">Deselect Visible</button>
+                <button id="btn-clear-selected" type="button" class="btn btn-xs btn-danger">Clear Selected</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="params-list" class="params-list" aria-live="polite"></div>
+
+          <div class="trigger-panel">
+            <div class="trigger-controls">
+              <label class="count-field" for="repeat-count">
+                <span>Runs (n):</span>
+                <input
+                  id="repeat-count"
+                  type="number"
+                  min="1"
+                  max="500"
+                  step="1"
+                  value="5"
+                  class="repeat-input"
+                />
+              </label>
+
+              <span id="target-policy-badge" class="badge">No target</span>
+
+              <div class="trigger-buttons">
+                <button id="btn-dry-run" type="button" class="btn btn-xs">Dry-Run Preview</button>
+                <button id="btn-trigger" type="button" class="btn btn-xs btn-trigger">
+                  Trigger Queries
+                </button>
+              </div>
+            </div>
+            <div id="trigger-status" class="trigger-status" hidden></div>
+          </div>
+
+          <div class="output-drawer">
+            <div class="output-header">
+              <div class="output-tabs">
+                <button type="button" id="tab-selected" class="tab-btn active">
+                  Selected to Randomize (<span id="selected-badge">0</span>)
+                </button>
+                <button type="button" id="tab-results" class="tab-btn">
+                  Run / Preview Output (<span id="runs-badge">0</span>)
+                </button>
+              </div>
+              <div class="output-actions">
+                <button id="btn-copy-json" type="button" class="btn btn-xs btn-primary">Copy JSON</button>
+                <button id="btn-download-json" type="button" class="btn btn-xs">Download JSON</button>
+              </div>
+            </div>
+            <pre id="selected-output" class="selected-output">{}</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>

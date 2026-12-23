@@ -1,0 +1,24 @@
+curl -X POST 'http://localhost:3000/api/echo?env=local&version=1' \
+  -H 'content-type: application/json' \
+  -H 'x-request-source: cli-sample' \
+  --data-raw '{
+  "event_id": "a1b2c3d4-e5f6-4789-abcd-1234567890ef",
+  "event_name": "screen_view",
+  "timestamp": "1797010632085",
+  "context": {
+    "DeviceModel": "Pixel_8",
+    "OperatingSystem": "Android",
+    "Platform": "Android App",
+    "DeviceBrand": "google",
+    "TimeZone": "UTC",
+    "SessionDuration": "45",
+    "ClientID": "9ef4ca78-d1cb-4005-b104-1457b0aa346d",
+    "SessionId": "ee754c82c5f56b3083b2a278a5dc25c6"
+  },
+  "event_data": {
+    "device_id": "bb572938b7b567e8",
+    "ScreenName": "home",
+    "ScreenPageLoadTime": "1797010632035",
+    "InternetSpeed": "12.5 mbps"
+  }
+}'
